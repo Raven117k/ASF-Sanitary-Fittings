@@ -1,0 +1,197 @@
+// ----------------------------------------------
+// Layout Style - UPDATED COMPACT VERSION
+// ----------------------------------------------
+
+body {
+  font-family: $font-family-sans-serif !important;
+  background-color: #f6f8fb;
+  margin: 0;
+  padding: 0;
+}
+
+.page-wrapper {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.body-wrapper {
+  position: relative;
+  border-radius: 0; // Removed border radius for cleaner look
+  margin: 0;
+  padding: 0;
+
+  .body-wrapper-inner{
+    min-height: calc(100vh - 80px); // Reduced from 110px for more compact layout
+  }
+
+  .container-fluid {
+    max-width: $boxed-width;
+    margin: 0 auto;
+    padding: $grid-gutter-width;
+    transition: 0.2s ease-in;
+    padding-top: 20px; // DRAMATICALLY REDUCED from 180px
+
+    @include media-breakpoint-down(lg){
+      padding-top: 25px; // REDUCED from 230px
+    }
+  }
+}
+
+@include media-breakpoint-down(md) {
+  .body-wrapper {
+    >.container-fluid {
+      padding: 20px 15px; // More compact padding
+    }
+  }
+}
+
+.simplebar-scrollbar:before {
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+#main-wrapper[data-layout="vertical"] {
+
+  // Sidebar position - UPDATED for compact layout
+  &[data-sidebar-position="fixed"] {
+    .left-sidebar {
+      position: fixed;
+      top: 0; // CHANGED from 65px - sidebar starts at top
+
+      @include media-breakpoint-down(lg){
+        top: 0; // CHANGED from 131px
+      }
+    }
+  }
+
+  // Header position - UPDATED for compact layout
+  &[data-header-position="fixed"] {
+    .app-header {
+      position: fixed;
+      z-index: 10;
+      top: 0; // Ensure header starts at top
+    }
+
+    .body-wrapper {
+      >.container-fluid {
+        padding-top: 60px; // REDUCED - compact spacing for fixed header
+      }
+    }
+  }
+}
+
+@include media-breakpoint-up(xl) {
+  #main-wrapper[data-layout="vertical"] {
+
+    // Fixed Header + Minisidebar
+    &[data-header-position="fixed"][data-sidebartype="mini-sidebar"] {
+      .app-header {
+        width: calc(100%);
+      }
+    }
+
+    // Header position
+    &[data-header-position="fixed"] {
+      .app-header {
+        width: calc(100% - #{$sidebar-width-full});
+      }
+    }
+
+    // Full Sidebar
+    &[data-sidebartype="full"] {
+      .body-wrapper {
+        margin-left: $sidebar-width-full;
+      }
+    }
+
+  }
+}
+
+//
+// Responsive view (below desktop view) - UPDATED
+//
+@media (max-width: 1199px) {
+  #main-wrapper[data-layout="vertical"] {
+
+    &[data-sidebartype="mini-sidebar"],
+    &[data-sidebartype="full"] {
+      .left-sidebar {
+        left: -$sidebar-width-full;
+        top: 0;
+      }
+
+      &.show-sidebar {
+        .left-sidebar {
+          left: 0;
+          box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+        }
+      }
+    }
+
+  }
+  .left-sidebar {
+    .scroll-sidebar {
+      height: calc(100vh - 120px); // REDUCED from 240px for compact layout
+    }
+  }
+}
+
+// NEW: Compact layout adjustments for topstrip and header
+.app-topstrip {
+  height: 40px !important; // Fixed height
+  min-height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 1rem !important;
+}
+
+.app-header {
+  height: 50px !important; // Fixed compact height
+  min-height: 50px !important;
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 1rem !important;
+}
+
+// Ensure no gaps between elements
+.app-topstrip + .left-sidebar,
+.app-topstrip + .body-wrapper,
+.app-header + .body-wrapper {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+// Mobile responsiveness for compact layout
+@include media-breakpoint-down(lg) {
+  .app-topstrip {
+    height: 35px !important;
+    padding: 0 0.75rem !important;
+  }
+  
+  .app-header {
+    height: 45px !important;
+    padding: 0 0.75rem !important;
+  }
+  
+  .body-wrapper .container-fluid {
+    padding-top: 15px !important;
+  }
+}
+
+@include media-breakpoint-down(md) {
+  .app-topstrip {
+    height: 32px !important;
+    padding: 0 0.5rem !important;
+  }
+  
+  .app-header {
+    height: 42px !important;
+    padding: 0 0.5rem !important;
+  }
+  
+  .body-wrapper-inner {
+    min-height: calc(100vh - 70px) !important;
+  }
+}

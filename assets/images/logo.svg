@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="160" viewBox="0 0 600 160">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#2d7ff9"/>
+      <stop offset="1" stop-color="#00c6ff"/>
+    </linearGradient>
+    <style>
+      .brand{font:700 46px/1.1 'Poppins', Arial, sans-serif; fill:url(#g)}
+      .tag{font:500 14px/1 'Poppins', Arial, sans-serif; fill:#333}
+    </style>
+  </defs>
+  <rect width="100%" height="100%" rx="12" fill="#fff"/>
+  <g transform="translate(28,30)">
+    <g transform="translate(0,0)">
+      <path d="M48 8c-12 0-22 10-22 22v10h8V30c0-8 6-14 14-14h90v-8H48z" fill="#f2f8ff"/>
+      <path d="M126 36h-90v10c0 12 10 22 22 22h46c12 0 22-10 22-22V36z" fill="url(#g)" opacity="0.12"/>
+      <rect x="8" y="8" width="52" height="52" rx="8" fill="url(#g)" opacity="0.1"/>
+    </g>
+    <text x="84" y="46" class="brand">ASF</text>
+    <text x="84" y="72" class="tag">Sanitary Fittings</text>
+    <g transform="translate(0,10)">
+      <path d="M20 24v-8h4v8h-4zM28 24v-6c0-2 2-4 4-4s4 2 4 4v6h-8z" fill="#2d7ff9"/>
+    </g>
+  </g>
+</svg>
